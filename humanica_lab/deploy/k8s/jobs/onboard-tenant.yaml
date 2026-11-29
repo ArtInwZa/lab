@@ -1,0 +1,36 @@
+# A template, not a fixed file: `make onboard TENANT=acme NAME="Acme Co"` fills in the
+# __PLACEHOLDERS__ and applies it. A Job runs once to the end, then stops.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: onboard-tenant-__TENANT__
+  namespace: humanica-pipeline
+  labels:
+    app.kubernetes.io/name: onboard-tenant
+    humanica.io/tenant: __TENANT__
+spec:
+  backoffLimit: 1
+  ttlSecondsAfterFinished: 600 # Kubernetes deletes the finished Job after 10 minutes
+  template:
+    spec:
+      serviceAccountName: humanica-pipeline
+      restartPolicy: Never
+      containers:
+        - name: onboard-tenant
+          image: __IMAGE__
+          imagePullPolicy: IfNotPresent
+          args: ["onboard-tenant", "--tenant", "__TENANT__", "--name", "__NAME__"]
+          env:
+            - name: PIPELINE_DATABASE_HOST
+              value: postgres.humanica-data.svc.cluster.local
+            - name: PIPELINE_ADMIN_DATABASE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-admin
+                  key: password
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 256Mi

@@ -1,0 +1,7 @@
+# The local overlay: the base, made small enough for kind on a laptop.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+patches:
+  - path: postgres-small.yaml

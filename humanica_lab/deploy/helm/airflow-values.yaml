@@ -1,0 +1,76 @@
+# Settings for the official Airflow Helm chart (chart 1.22.0, Airflow 3.2.2).
+# Everything not listed here keeps the chart default.
+
+# Tasks run inside the scheduler pod. Each task then starts its own pipeline pod
+# with the KubernetesPodOperator, so the real work still runs in separate pods.
+executor: LocalExecutor
+
+# With LocalExecutor, every running task is a Python process inside the scheduler pod
+# (about 150 to 200 MiB each). The default parallelism of 32 made a backfill use more
+# than the memory limit, and Kubernetes killed the scheduler (OOMKilled).
+# The heavy work runs in the pipeline pods, so 4 task processes at a time are enough here.
+config:
+  core:
+    parallelism: 4
+
+# Our image: the official image plus the DAGs. `make airflow` sets the tag.
+images:
+  airflow:
+    repository: humanica-airflow
+    tag: "set-by-make"
+    pullPolicy: IfNotPresent
+
+# Airflow state lives in the "airflow" database of our Postgres. The connection string is in a secret.
+data:
+  metadataSecretName: airflow-metadata
+postgresql:
+  enabled: false
+
+# The DAGs read the tenant list through the Airflow connection "platform_db".
+# An environment variable AIRFLOW_CONN_<ID> defines a connection without the UI.
+secret:
+  - envName: AIRFLOW_CONN_PLATFORM_DB
+    secretName: airflow-platform-connection
+    secretKey: uri
+
+# Not needed with LocalExecutor, and each one costs memory.
+redis:
+  enabled: false
+statsd:
+  enabled: false
+triggerer:
+  enabled: false
+
+createUserJob:
+  useHelmHooks: false
+migrateDatabaseJob:
+  useHelmHooks: false
+
+logs:
+  persistence:
+    enabled: true
+    existingClaim: airflow-logs
+
+scheduler:
+  resources:
+    requests:
+      cpu: 200m
+      memory: 1Gi
+    limits:
+      memory: 2Gi
+
+apiServer:
+  resources:
+    requests:
+      cpu: 200m
+      memory: 512Mi
+    limits:
+      memory: 1536Mi
+
+dagProcessor:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 512Mi
+    limits:
+      memory: 1Gi

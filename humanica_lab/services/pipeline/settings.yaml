@@ -1,0 +1,43 @@
+# Settings that are not secret. Environment variables with the prefix PIPELINE_ override them,
+# for example PIPELINE_DATABASE_HOST. Passwords come only from environment variables.
+
+database_host: localhost
+database_port: 5432
+database_user: pipeline
+admin_database_user: postgres
+maintenance_database_name: postgres
+platform_database_name: platform
+tenant_database_prefix: tenant_
+
+mock_leave_rate: 0.04
+mock_absent_rate: 0.02
+mock_maximum_overtime_hours: 4.0
+mock_salary_variation_rate: 0.03
+mock_departments:
+  - name: Engineering
+    headcount: 40
+    monthly_salary: 65000
+  - name: Sales
+    headcount: 30
+    monthly_salary: 45000
+  - name: Finance
+    headcount: 25
+    monthly_salary: 50000
+  - name: Operations
+    headcount: 35
+    monthly_salary: 30000
+
+# A fixed, repeatable pattern in the mock data, so that the insight rules have something to find.
+mock_attendance_drop:
+  department: Operations
+  weekday: 2 # Monday is 0, so 2 is Wednesday
+  extra_absent_rate: 0.30
+mock_payroll_spike:
+  department: Sales
+  months: [3, 6, 9, 12] # quarter-end bonus
+  extra_rate: 0.25
+
+insight_attendance_drop_points: 0.15
+insight_attendance_history_days: 7
+insight_attendance_minimum_history_days: 3
+insight_payroll_increase_rate: 0.15

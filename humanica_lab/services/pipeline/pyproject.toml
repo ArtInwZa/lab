@@ -1,0 +1,31 @@
+[project]
+name = "humanica-pipeline"
+version = "0.1.0"
+description = "Per-tenant ETL for the Humanica executive data layer: mock extract, transform, checks, safe publish, insights."
+requires-python = ">=3.13"
+dependencies = [
+    "dynaconf==3.3.5",
+    "loguru==0.8.0",
+    "psycopg[binary]==3.3.9",
+    "pydantic==2.14.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.5",
+    "ty==0.0.102",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+markers = ["database: needs a running Postgres (set PIPELINE_DATABASE_PASSWORD)"]
+
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

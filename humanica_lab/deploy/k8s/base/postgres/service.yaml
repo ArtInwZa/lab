@@ -1,0 +1,13 @@
+# Other namespaces reach Postgres with the full name postgres.humanica-data.svc.cluster.local.
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: humanica-data
+spec:
+  selector:
+    app.kubernetes.io/name: postgres
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: postgres

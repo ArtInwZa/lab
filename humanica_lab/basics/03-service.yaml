@@ -1,0 +1,14 @@
+# Step 3: a Service.
+# Pods get new IP addresses every time they restart.
+# A service gives the pods one stable name and IP address.
+# It sends traffic to every pod that has the label app=app-server.
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-server
+spec:
+  selector:
+    app: app-server
+  ports:
+    - port: 80 # the port that other pods call
+      targetPort: 8080 # the port inside the container

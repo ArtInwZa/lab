@@ -1,0 +1,24 @@
+# Step 2: a Deployment.
+# A deployment keeps N copies of a pod running.
+# If a pod dies, the deployment starts a new one.
+# In the example project, this is the "app server" that serves the dashboard API.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-server
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: app-server
+  template: # the blueprint for each pod
+    metadata:
+      labels:
+        app: app-server
+    spec:
+      containers:
+        - name: app-server
+          image: hashicorp/http-echo:1.0 # stands in for your own image
+          args: ["-text=hello from the app server", "-listen=:8080"]
+          ports:
+            - containerPort: 8080

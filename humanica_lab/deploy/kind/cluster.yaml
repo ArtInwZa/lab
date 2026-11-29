@@ -1,0 +1,7 @@
+# A local cluster for the lab. In the real project, the cluster is AWS EKS or Huawei CCE,
+# and nobody creates it with a file like this: the platform team provisions it.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: humanica
+nodes:
+  - role: control-plane

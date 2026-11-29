@@ -1,0 +1,34 @@
+# Step 6: a CronJob.
+# A cronjob creates a new job on a schedule, like the daily operational data load.
+# Airflow does the same work with more features (retries, dependencies, UI).
+# Later, Airflow starts these pods itself with KubernetesPodOperator.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: pipeline-daily
+spec:
+  schedule: "0 2 * * *" # every day at 02:00
+  concurrencyPolicy: Forbid # skip a run if the last run is still active
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: pipeline
+              image: postgres:16
+              envFrom:
+                - configMapRef:
+                    name: postgres-config
+              env:
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: postgres-secret
+                      key: POSTGRES_PASSWORD
+              command: ["sh", "-c"]
+              args:
+                - |
+                  psql -h postgres -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "
+                    INSERT INTO daily_load (rows_loaded) VALUES (100);"

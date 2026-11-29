@@ -1,0 +1,36 @@
+# Step 5: a Job.
+# A job runs a pod until it finishes, then stops. It is the right shape for an ETL run.
+# If the pod fails, the job retries (backoffLimit). A pod that exits with 0 means success.
+# This job stands in for the pipeline: it writes one row to Postgres.
+# Run step 4 first, because this job needs the "postgres" service.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pipeline-run
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never # a job pod must use Never or OnFailure
+      containers:
+        - name: pipeline
+          image: postgres:16 # used here only because it has the psql client
+          envFrom:
+            - configMapRef:
+                name: postgres-config
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_PASSWORD
+          command: ["sh", "-c"]
+          args:
+            - |
+              until pg_isready -h postgres -U "$POSTGRES_USER"; do sleep 2; done
+              psql -h postgres -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "
+                CREATE TABLE IF NOT EXISTS daily_load (
+                  loaded_at timestamptz DEFAULT now(),
+                  rows_loaded integer
+                );
+                INSERT INTO daily_load (rows_loaded) VALUES (100);"

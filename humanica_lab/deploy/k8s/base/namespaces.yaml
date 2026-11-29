@@ -1,0 +1,16 @@
+# One namespace per concern. Secrets, roles, and quotas are per namespace,
+# so this split decides who can read what.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: humanica-data # Postgres: the executive data layer and the platform database
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: humanica-pipeline # the short-lived pipeline pods and the onboarding jobs
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: airflow # Airflow itself, installed with Helm

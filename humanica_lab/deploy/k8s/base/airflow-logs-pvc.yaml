@@ -1,0 +1,13 @@
+# Disk for Airflow task logs. The scheduler writes them, the api-server reads them for the UI.
+# The chart's own claim asks for ReadWriteMany, which kind does not support,
+# so we create this claim and point the chart at it (logs.persistence.existingClaim).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: airflow-logs
+  namespace: airflow
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi

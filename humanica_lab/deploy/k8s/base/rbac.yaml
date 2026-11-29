@@ -1,0 +1,43 @@
+# Who can do what in the humanica-pipeline namespace.
+
+# 1. The identity of the pipeline pods. The pods do not call the Kubernetes API,
+#    so they get no token and no permissions.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: humanica-pipeline
+  namespace: humanica-pipeline
+automountServiceAccountToken: false
+---
+# 2. What Airflow needs to start pods here, follow their logs, and clean them up.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: airflow-pod-launcher
+  namespace: humanica-pipeline
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["create", "get", "list", "watch", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["pods/log"]
+    verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["list"]
+---
+# 3. Give that Role to the Airflow scheduler. With LocalExecutor, tasks run inside the scheduler,
+#    so the scheduler's ServiceAccount (created by the Helm chart in namespace airflow) starts the pods.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: airflow-pod-launcher
+  namespace: humanica-pipeline
+subjects:
+  - kind: ServiceAccount
+    name: airflow-scheduler
+    namespace: airflow
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: airflow-pod-launcher
