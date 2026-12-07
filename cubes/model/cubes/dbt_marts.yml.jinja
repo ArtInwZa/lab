@@ -1,0 +1,10 @@
+# Generated layer: one cube for each dbt model in marts/, all from the manifest.
+# A new mart model appears here after dbt build and a Cube restart.
+# The cubes are hidden. Business cubes extend them, and views expose them.
+cubes:
+{%- for model in dbt_models() %}
+  - {{ model.as_cube() }}
+    public: false
+    dimensions:
+      {{ model.as_dimensions(skip=["email"]) }}
+{%- endfor %}

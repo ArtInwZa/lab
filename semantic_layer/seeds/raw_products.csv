@@ -1,0 +1,9 @@
+product_id,product_name,category,brand,unit_cost,list_price
+101,Espresso Beans 1kg,Coffee,Hilltop,180.0,350.0
+102,Drip Bags x10,Coffee,Hilltop,60.0,129.0
+103,Green Tea 100g,Tea,Leafy,45.0,99.0
+104,Oolong Tea 100g,Tea,Leafy,70.0,159.0
+105,Ceramic Mug,Merchandise,Homeware,55.0,149.0
+106,Pour-over Kettle,Equipment,BrewPro,420.0,890.0
+107,Hand Grinder,Equipment,BrewPro,650.0,1290.0
+108,Paper Filters x100,Equipment,BrewPro,35.0,79.0

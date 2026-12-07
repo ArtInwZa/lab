@@ -1,0 +1,11 @@
+customer_id,first_name,last_name,email,city,country,segment,signup_date
+1,Anan,Chaiyo,anan.chaiyo@example.com,Bangkok,Thailand,consumer,2025-01-15
+2,Malee,Suksan,malee.suksan@example.com,Chiang Mai,Thailand,consumer,2025-02-03
+3,Somchai,Wong,somchai.wong@example.com,Bangkok,Thailand,corporate,2025-02-20
+4,Linh,Nguyen,linh.nguyen@example.com,Hanoi,Vietnam,consumer,2025-03-11
+5,Arif,Rahman,arif.rahman@example.com,Kuala Lumpur,Malaysia,corporate,2025-03-28
+6,Mei,Tan,mei.tan@example.com,Singapore,Singapore,consumer,2025-04-09
+7,Budi,Santoso,budi.santoso@example.com,Jakarta,Indonesia,corporate,2025-05-17
+8,Kanya,Prasert,kanya.prasert@example.com,Phuket,Thailand,consumer,2025-06-02
+9,Jose,Reyes,jose.reyes@example.com,Manila,Philippines,consumer,2025-06-25
+10,Pim,Ratana,pim.ratana@example.com,Bangkok,Thailand,corporate,2025-07-14

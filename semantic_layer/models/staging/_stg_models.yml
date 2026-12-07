@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: One row per customer. Renamed and typed from raw_customers.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: stg_products
+    description: One row per product. Renamed and typed from raw_products.
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+  - name: stg_orders
+    description: One row per order header. Renamed and typed from raw_orders.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["completed", "cancelled", "returned"]
+  - name: stg_order_items
+    description: One row per order line. Renamed and typed from raw_order_items.
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
+  - name: stg_payments
+    description: One row per payment transaction. Renamed and typed from raw_payments.
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+      - name: payment_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["success", "failed", "refunded"]

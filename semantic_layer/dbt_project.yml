@@ -1,0 +1,23 @@
+name: "semantic_layer"
+version: "1.0.0"
+profile: "semantic_layer"
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+seeds:
+  semantic_layer:
+    +schema: raw
+
+models:
+  semantic_layer:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+      +contract:
+        enforced: true

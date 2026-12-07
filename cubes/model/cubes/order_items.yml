@@ -1,0 +1,59 @@
+# Business layer: written by hand.
+# extends copies sql_table and all dimensions from the generated cube fct_order_items.
+cubes:
+  - name: order_items
+    extends: fct_order_items
+
+    joins:
+      - name: dim_customers
+        relationship: many_to_one
+        sql: "{CUBE}.customer_id = {dim_customers}.customer_id"
+      - name: dim_products
+        relationship: many_to_one
+        sql: "{CUBE}.product_id = {dim_products}.product_id"
+      - name: dim_date
+        relationship: many_to_one
+        sql: "{CUBE}.order_date = {dim_date}.date_day"
+
+    measures:
+      # All statuses
+      - name: line_count
+        type: count
+      - name: order_count
+        sql: order_id
+        type: count_distinct
+      - name: gross_amount_total
+        sql: gross_amount
+        type: sum
+      - name: discount_amount_total
+        sql: discount_amount
+        type: sum
+
+      # Completed orders only
+      - name: completed_order_count
+        sql: order_id
+        type: count_distinct
+        filters:
+          - sql: "{CUBE}.order_status = 'completed'"
+      - name: units_sold
+        sql: quantity
+        type: sum
+        filters:
+          - sql: "{CUBE}.order_status = 'completed'"
+      - name: net_revenue
+        sql: net_amount
+        type: sum
+        format: currency
+        filters:
+          - sql: "{CUBE}.order_status = 'completed'"
+      - name: gross_margin
+        sql: "{CUBE}.net_amount - {CUBE}.cost_amount"
+        type: sum
+        format: currency
+        filters:
+          - sql: "{CUBE}.order_status = 'completed'"
+      - name: average_order_value
+        sql: "{net_revenue} / NULLIF({completed_order_count}, 0)"
+        type: number
+        format: currency
+        description: Net revenue per completed order.

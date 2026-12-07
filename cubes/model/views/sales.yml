@@ -1,0 +1,39 @@
+views:
+  - name: sales
+    description: The one entry point for the dashboard and the agent.
+
+    cubes:
+      - join_path: order_items
+        includes:
+          - order_date
+          - order_status
+          - sales_channel
+          - order_count
+          - completed_order_count
+          - units_sold
+          - gross_amount_total
+          - discount_amount_total
+          - net_revenue
+          - gross_margin
+          - average_order_value
+
+      - join_path: order_items.dim_customers
+        prefix: true
+        alias: customers
+        includes:
+          - country
+          - city
+          - customer_segment
+
+      - join_path: order_items.dim_products
+        prefix: true
+        alias: products
+        includes:
+          - category
+          - brand
+          - product_name
+
+      - join_path: order_items.dim_date
+        includes:
+          - day_name
+          - is_weekend

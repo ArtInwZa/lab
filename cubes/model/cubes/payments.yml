@@ -1,0 +1,47 @@
+# Business layer for payments: written by hand.
+# Copy this file to model/cubes/ only after dbt build created fct_payments.
+cubes:
+  - name: payments
+    extends: fct_payments
+
+    joins:
+      - name: dim_customers
+        relationship: many_to_one
+        sql: "{CUBE}.customer_id = {dim_customers}.customer_id"
+      - name: dim_date
+        relationship: many_to_one
+        sql: "{CUBE}.payment_date = {dim_date}.date_day"
+
+    measures:
+      - name: payment_count
+        type: count
+        description: Number of payment transactions, all statuses.
+      - name: failed_payment_count
+        type: count
+        description: Number of failed payment attempts.
+        filters:
+          - sql: "{CUBE}.payment_status = 'failed'"
+      - name: collected_amount
+        sql: amount
+        type: sum
+        format: currency
+        description: Sum of successful payments. Refunds are not subtracted.
+        filters:
+          - sql: "{CUBE}.payment_status = 'success'"
+      - name: refunded_amount
+        sql: amount
+        type: sum
+        format: currency
+        description: Sum of refunds.
+        filters:
+          - sql: "{CUBE}.payment_status = 'refunded'"
+      - name: net_collected_amount
+        sql: "{collected_amount} - COALESCE({refunded_amount}, 0)"
+        type: number
+        format: currency
+        description: Successful payments minus refunds. Must equal sales.net_revenue.
+      - name: payment_success_rate
+        sql: "1.0 * COUNT(CASE WHEN {CUBE}.payment_status = 'success' THEN 1 END) / NULLIF(COUNT(CASE WHEN {CUBE}.payment_status IN ('success', 'failed') THEN 1 END), 0)"
+        type: number
+        format: percent
+        description: Successful attempts divided by successful and failed attempts. Refunds are not attempts.

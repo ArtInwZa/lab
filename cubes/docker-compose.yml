@@ -1,0 +1,15 @@
+services:
+  cube:
+    build: .
+    ports:
+      - "4000:4000"    # REST / GraphQL API and Playground
+      - "15432:15432"  # SQL API (Postgres protocol)
+    env_file: .env
+    environment:
+      CUBEJS_DB_TYPE: duckdb
+      CUBEJS_DB_DUCKDB_DATABASE_PATH: /data/semantic_layer.duckdb
+      CUBEJS_PG_SQL_PORT: "15432"
+      DBT_MANIFEST_PATH: /data/target/manifest.json
+    volumes:
+      - ./model:/cube/conf/model
+      - ../semantic_layer:/data

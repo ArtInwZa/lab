@@ -1,0 +1,25 @@
+# View for payments: what the agent can see.
+# Copy this file to model/views/ together with payments.yml.
+views:
+  - name: payments_overview
+    description: Payment transactions. Use it for questions about collected money, refunds and failed payments.
+
+    cubes:
+      - join_path: payments
+        includes:
+          - payment_date
+          - payment_method
+          - payment_status
+          - payment_count
+          - failed_payment_count
+          - collected_amount
+          - refunded_amount
+          - net_collected_amount
+          - payment_success_rate
+
+      - join_path: payments.dim_customers
+        prefix: true
+        alias: customers
+        includes:
+          - country
+          - customer_segment
