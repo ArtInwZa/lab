@@ -59,7 +59,7 @@ Hidden cubes are blocked only when `CUBEJS_DEV_MODE=false`. In dev mode, the API
 1. Build the dbt marts. This also writes the manifest:
 
    ```bash
-   cd ../semantic_layer && ../.venv/bin/dbt build --profiles-dir .
+   cd ../semantic_layer && ../../.venv/bin/dbt build --profiles-dir .
    ```
 
 2. Build and start Cube:

@@ -38,7 +38,7 @@ seeds (raw_*)  ──►  staging (stg_*, views)  ──►  marts (dim_*, fct_*
 From this folder:
 
 ```bash
-../.venv/bin/dbt build --profiles-dir .
+../../.venv/bin/dbt build --profiles-dir .
 ```
 
 The build writes `semantic_layer.duckdb` in this folder. Set `DBT_DUCKDB_PATH` to use a different path.
