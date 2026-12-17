@@ -1,0 +1,19 @@
+[project]
+name = "cube-mcp"
+version = "0.1.0"
+description = "MCP server that lets an AI client query the Cube views in ../cubes"
+requires-python = "==3.13"
+dependencies = [
+    "dynaconf==3.3.5",
+    "httpx==0.29.0",
+    "loguru==0.8.0",
+    "mcp==2.3.0",
+    "pydantic==2.14.4",
+    "pyjwt==2.15.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120

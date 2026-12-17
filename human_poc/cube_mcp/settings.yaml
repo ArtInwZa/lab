@@ -1,0 +1,6 @@
+cube_api_url: http://localhost:4000/cubejs-api/v1
+request_timeout_seconds: 30
+token_lifetime_seconds: 300
+default_row_limit: 100
+continue_wait_attempts: 10
+continue_wait_seconds: 1
